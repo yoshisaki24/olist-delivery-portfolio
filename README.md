@@ -1,6 +1,7 @@
 # Olist delivery & customer experience | Analyst portfolio
 A reproducible, descriptive analysis of historical Brazilian marketplace orders. The decision question: where should an operations team investigate late deliveries, and how do delivery outcomes relate to review scores? This is a portfolio case, not a live Olist recommendation or an experiment.
 ## Start here
+- [View the interactive dashboard](https://yoshisaki24.github.io/olist-delivery-portfolio/outputs/dashboard.html).
 - Open `outputs/dashboard.html` in a browser. Its month, state and category controls filter delivered orders locally; no service or internet is required.
 - Read `DECISION_MEMO.md` for findings, caveats and proposed next steps.
 - Open `outputs/orders_clean.xlsx` in Excel: `State Pivot` sums eligible and late flags and calculates their ratio; `orders_clean` is the order-level source. D formulas sit outside the pivot: check/extend them if the pivot layout changes.
@@ -8,6 +9,8 @@ A reproducible, descriptive analysis of historical Brazilian marketplace orders.
 ## Source & scope
 Dataset: Olist Brazilian E-Commerce Public Dataset, https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (CC BY-NC-SA 4.0 as listed by the source; verify terms before reuse). Raw CSVs were obtained from the public mirror https://github.com/HariBabu0923/Olist-Brazilian-E-Commerce-Analysis-Project. Only CSV data was used; mirror code was not executed. Historical data is not representative of current operations. Preserve attribution and license obligations if sharing.
 ## Rebuild
+The raw CSVs are not included in this repository. Download the Olist dataset linked above and place its CSV files in `data/raw/` before rebuilding.
+
 From this directory, with Python 3 and its standard library: `python3 build.py`. It reads the CSVs in `data/`, replaces tables in `olist.sqlite`, and overwrites generated dashboard, summaries and quality report in `outputs/`. Back up edits first. The Excel workbook and notebook are separate artifacts, not automatically refreshed by this command. To rerun notebook cells, open `analysis.ipynb` in a Jupyter-compatible environment with this project as the working directory; run top to bottom after rebuilding. The script itself does not require pandas or Jupyter.
 ## Definitions and grain
 `order_fact` is one row per order. Item, payment and review rows are aggregated before joining, avoiding fan-out. The score is the average of valid 1–5 review scores per order, then averaged across orders. An eligible order has status delivered and nonempty actual and estimated delivery timestamps. Late means actual timestamp strictly exceeds estimate; equality is on time. Late rate is late / eligible, not late / all orders. Duration is actual minus purchase timestamp in days, excluding negative durations. The dashboard plots delivered orders with recorded duration; median and p90 use linear interpolation of sorted durations.
