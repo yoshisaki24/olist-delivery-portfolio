@@ -1,0 +1,21 @@
+{
+  "raw_rows": {
+    "orders": 99441,
+    "customers": 99441,
+    "items": 112650,
+    "payments": 103886,
+    "reviews": 99224,
+    "products": 32951,
+    "translation": 71,
+    "sellers": 3095
+  },
+  "order_duplicate_keys": 0,
+  "fact_rows": 99441,
+  "fact_duplicate_keys": 0,
+  "unmatched_order_customers": 0,
+  "unmatched_item_products": 0,
+  "delivered_missing_actual": 8,
+  "delivered_missing_estimate": 0,
+  "delivery_before_purchase": 0,
+  "invalid_review_scores": 0
+}
